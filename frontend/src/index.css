@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+/* Light-background admin forms: bare inputs must not inherit the dark body color */
+input:not(.dk-input),
+textarea:not(.dk-input),
+select:not(.dk-input) {
+  color: #111827;
+}
+
+.exam-room-body {
+  background-color: #1e1e1e;
+  overflow: hidden;
+}
+
+@layer components {
+  /* Dark surface cards */
+  .dk-card {
+    @apply bg-surface border border-bd rounded-xl transition-all duration-200;
+  }
+  .dk-card-hover {
+    @apply hover:border-accent/40 hover:bg-surface-2;
+  }
+
+  /* Dark inputs */
+  .dk-input {
+    @apply w-full bg-surface-2 border border-bd rounded-lg px-3 py-2.5 text-white
+           placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/40
+           transition-all duration-150 text-sm;
+  }
+
+  /* Primary green button */
+  .btn-accent {
+    @apply bg-accent hover:bg-accent-hover text-black font-bold
+           px-5 py-2.5 rounded-lg transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed text-sm;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply border border-bd text-gray-400 hover:border-accent/50 hover:text-accent
+           font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm;
+  }
+
+  /* Status badges */
+  .badge-active   { @apply bg-accent/10 text-accent-text border border-accent/25 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-upcoming { @apply bg-blue-500/10 text-blue-400 border border-blue-500/25 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-ended    { @apply bg-gray-500/10 text-gray-500 border border-gray-600/20 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-done     { @apply bg-accent/10 text-accent-text border border-accent/20 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-progress { @apply bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+  .badge-error    { @apply bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-semibold px-2.5 py-0.5 rounded-full; }
+
+  /* Table rows */
+  .dk-row {
+    @apply border-b border-bd/50 hover:bg-surface-2 transition-colors;
+  }
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
